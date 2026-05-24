@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Nonna — Trattoria di famiglia · Nancy</title>
+<meta name="description" content="Nonna. Trattoria de famille à Nancy. Pasta fraîche, pizza au feu, vins d'Italie. La dolce vita commence avec une réservation." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>gsap.registerPlugin(ScrollTrigger);</script>
+
+<style>
+:root{
+  --cream:#F2E7D2;
+  --cream-2:#EADBBE;
+  --terracotta:#B23A1B;
+  --wine:#4A1416;
+  --ink:#160B07;
+  --olive:#3A4A2C;
+  --gold:#C9A24E;
+  --paper:#F7EFDD;
+  --line:rgba(22,11,7,.18);
+  --maxw:1480px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--cream);color:var(--ink);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html{scroll-behavior:auto;overflow-x:clip}
+body{overflow-x:clip}
+img,video{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--terracotta);color:var(--cream)}
+
+.serif{font-family:'Fraunces',serif;font-variation-settings:"opsz" 144,"SOFT" 50,"WONK" 0;letter-spacing:-.02em}
+.serif-it{font-family:'Fraunces',serif;font-style:italic;font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 1}
+
+/* ---------- LOADER ---------- */
+.loader{position:fixed;inset:0;z-index:200;background:var(--wine);color:var(--cream);display:grid;place-items:center;overflow:hidden}
+.loader .l-inner{position:relative;text-align:center}
+.loader .l-word{display:inline-block;font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:clamp(60px,12vw,180px);line-height:.9;color:var(--cream);will-change:transform}
+.loader .l-sub{margin-top:18px;font-size:11px;letter-spacing:.4em;text-transform:uppercase;opacity:.65}
+.loader-bar{position:absolute;left:0;bottom:0;height:2px;width:0%;background:var(--gold)}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:90;padding:22px clamp(20px,4vw,48px);display:flex;align-items:center;justify-content:space-between;mix-blend-mode:difference;color:#F2E7D2}
+.nav .brand{font-family:'Fraunces',serif;font-style:italic;font-weight:400;font-size:22px;letter-spacing:.02em}
+.nav .links{display:flex;gap:28px;font-size:12px;letter-spacing:.22em;text-transform:uppercase}
+.nav .links a{opacity:.85;transition:opacity .3s}
+.nav .links a:hover{opacity:1}
+.nav .cta{font-size:12px;letter-spacing:.22em;text-transform:uppercase;border:1px solid currentColor;padding:10px 18px;border-radius:999px;transition:transform .3s}
+.nav .cta:hover{transform:translateY(-2px)}
+@media (max-width:760px){ .nav .links{display:none} }
+
+/* ---------- HERO ---------- */
+.hero{position:relative;height:100svh;min-height:680px;width:100%;overflow:hidden;background:#000;color:var(--cream)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85;transform:scale(1.02)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 30%,transparent 0,rgba(0,0,0,.45) 60%,rgba(0,0,0,.75) 100%);pointer-events:none}
+.hero .h-grid{position:absolute;inset:0;z-index:3;display:grid;grid-template-rows:1fr auto;padding:120px clamp(20px,4vw,48px) 40px}
+.hero .h-tag{font-size:11px;letter-spacing:.35em;text-transform:uppercase;opacity:.8}
+.hero h1{font-family:'Fraunces',serif;font-weight:300;font-variation-settings:"opsz" 144,"SOFT" 50;font-size:clamp(72px,15vw,260px);line-height:.85;letter-spacing:-.04em;align-self:end;margin-top:auto}
+.hero h1 .it{font-style:italic;font-weight:300;color:var(--cream)}
+.hero h1 .small{display:block;font-style:italic;font-size:.22em;letter-spacing:.05em;opacity:.85;margin-top:14px}
+.hero .h-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.hero .h-meta{max-width:380px;font-size:13px;line-height:1.55;opacity:.85}
+.hero .h-scroll{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.85}
+.hero .h-scroll .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.4}}
+.hero .h-corner{position:absolute;top:22px;right:clamp(20px,4vw,48px);z-index:4;font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.7}
+
+/* ---------- MARQUEE ---------- */
+.marquee{background:var(--wine);color:var(--cream);padding:22px 0;overflow:hidden;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+.marquee .track{display:flex;gap:60px;white-space:nowrap;font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:clamp(40px,7vw,96px);line-height:1;will-change:transform}
+.marquee .track span{display:inline-flex;align-items:center;gap:60px}
+.marquee .star{font-style:normal;color:var(--gold);font-size:.6em}
+
+/* ---------- SECTION SHELL ---------- */
+section{position:relative}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.eyebrow{font-size:11px;letter-spacing:.35em;text-transform:uppercase;opacity:.7}
+
+/* ---------- STORY (sticky reveal) ---------- */
+.story{padding:140px 0 160px;background:var(--cream)}
+.story .top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:80px}
+.story .top .num{font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:64px;line-height:1;color:var(--terracotta)}
+.story .reveal{font-family:'Fraunces',serif;font-weight:300;font-variation-settings:"opsz" 144;font-size:clamp(34px,5.4vw,84px);line-height:1.04;letter-spacing:-.02em;max-width:1200px}
+.story .reveal .word{display:inline-block;opacity:.12;transition:opacity .35s}
+.story .reveal .word.on{opacity:1}
+.story .reveal em{font-style:italic;color:var(--terracotta);font-weight:300}
+.story .foot{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:100px;align-items:start}
+.story .foot .sig{grid-column:1/span 5;font-family:'Fraunces',serif;font-style:italic;font-size:36px;color:var(--terracotta)}
+.story .foot .txt{grid-column:7/span 6;font-size:15px;line-height:1.75;color:#3a2a20;max-width:560px}
+@media (max-width:860px){ .story .foot .sig,.story .foot .txt{grid-column:1/-1} }
+
+/* ---------- PINNED GALLERY / DISHES ---------- */
+.dishes{background:var(--cream)}
+.dishes .pin{height:100vh;display:flex;align-items:center;overflow:hidden;position:relative}
+.dishes .rail{display:flex;gap:28px;padding:0 clamp(20px,4vw,48px);will-change:transform}
+.dishes .card{flex:0 0 clamp(280px,38vw,520px);height:74vh;border-radius:14px;overflow:hidden;position:relative;background:#3a201a;box-shadow:0 30px 60px -30px rgba(74,20,22,.4)}
+.dishes .card .ph{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 1.2s ease}
+.dishes .card:hover .ph{transform:scale(1.05)}
+.dishes .card .meta{position:absolute;inset:auto 0 0 0;padding:24px 26px 26px;color:var(--cream);background:linear-gradient(to top,rgba(0,0,0,.7),transparent)}
+.dishes .card .meta .n{font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.7}
+.dishes .card .meta .t{font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:34px;line-height:1.05;margin-top:6px}
+.dishes .card .meta .d{font-size:13px;opacity:.8;margin-top:8px;max-width:340px}
+.dishes .head{position:absolute;top:50px;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 clamp(20px,4vw,48px);pointer-events:none}
+.dishes .head h2{font-family:'Fraunces',serif;font-weight:300;font-variation-settings:"opsz" 144;font-size:clamp(40px,7vw,108px);line-height:.9;letter-spacing:-.03em}
+.dishes .head h2 em{font-style:italic;color:var(--terracotta)}
+.dishes .head .count{font-family:'Fraunces',serif;font-style:italic;font-size:18px;opacity:.7}
+.dishes .head .menu-link{pointer-events:auto;font-size:12px;letter-spacing:.25em;text-transform:uppercase;padding:12px 22px;border-radius:999px;border:1px solid var(--ink);transition:background .3s,color .3s,transform .3s}
+.dishes .head .menu-link:hover{background:var(--ink);color:var(--cream);transform:translateY(-2px)}
+
+/* ---------- TEAM (parallax + image) ---------- */
+.team{background:var(--wine);color:var(--cream);padding:160px 0 180px;overflow:hidden;position:relative}
+.team::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 80% 20%,rgba(201,162,78,.18),transparent 70%);pointer-events:none}
+.team .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:40px;align-items:center}
+.team .img{grid-column:1/span 7;position:relative}
+.team .img .frame{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 50px 100px -40px rgba(0,0,0,.6)}
+.team .img .frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.05);will-change:transform}
+.team .img .badge{position:absolute;top:-30px;left:-30px;width:140px;height:140px;border-radius:50%;background:var(--gold);color:var(--wine);display:grid;place-items:center;text-align:center;font-family:'Fraunces',serif;font-style:italic;font-size:18px;line-height:1.1;transform:rotate(-12deg);box-shadow:0 20px 40px -10px rgba(0,0,0,.4);z-index:2}
+.team .txt{grid-column:9/span 4}
+.team .txt .eye{color:var(--gold);opacity:1;margin-bottom:18px}
+.team .txt h2{font-family:'Fraunces',serif;font-weight:300;font-variation-settings:"opsz" 144;font-size:clamp(40px,4.8vw,72px);line-height:1;letter-spacing:-.02em;margin-bottom:24px}
+.team .txt h2 em{font-style:italic;color:var(--gold)}
+.team .txt p{font-size:15px;line-height:1.75;opacity:.85;max-width:420px}
+.team .ticker{margin-top:120px;font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:clamp(60px,10vw,160px);line-height:.95;color:rgba(242,231,210,.08);white-space:nowrap;display:flex;gap:60px;will-change:transform}
+@media (max-width:860px){
+  .team{padding:90px 0 100px}
+  .team .grid{display:flex;flex-direction:column;gap:48px}
+  .team .img,.team .txt{width:100%;min-width:0}
+  .team .img{margin-top:28px}
+  .team .img .frame{aspect-ratio:4/5}
+  .team .img .badge{width:96px;height:96px;font-size:12px;line-height:1.15;top:-16px;left:8px;padding:0 8px}
+  .team .txt h2{font-size:clamp(36px,10vw,52px);line-height:1.05;letter-spacing:-.01em;margin-bottom:18px}
+  .team .txt p{font-size:14px;line-height:1.7;max-width:none}
+  .team .ticker{margin-top:60px;font-size:54px;gap:30px}
+  .team .ticker span{gap:30px}
+}
+
+/* ---------- LOCATIONS ---------- */
+.locations{background:var(--cream);padding:160px 0}
+.locations .lead{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end;margin-bottom:80px}
+.locations .lead .eye{grid-column:1/span 4}
+.locations .lead h2{grid-column:5/span 8;font-family:'Fraunces',serif;font-weight:300;font-variation-settings:"opsz" 144;font-size:clamp(40px,6vw,96px);line-height:.95;letter-spacing:-.03em}
+.locations .lead h2 em{font-style:italic;color:var(--terracotta)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.loc{position:relative;border:1px solid var(--line);border-radius:14px;padding:36px;background:var(--paper);overflow:hidden;transition:transform .5s,box-shadow .5s}
+.loc:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(74,20,22,.25)}
+.loc .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:60px}
+.loc .top .name{font-family:'Fraunces',serif;font-weight:300;font-variation-settings:"opsz" 144;font-size:84px;line-height:.9;letter-spacing:-.03em}
+.loc .top .name em{font-style:italic;color:var(--terracotta)}
+.loc .top .city{font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.6;margin-top:14px}
+.loc .row{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:18px 0;font-size:14px}
+.loc .row .k{opacity:.6;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.loc .row .v{text-align:right}
+.loc .row .v a:hover{color:var(--terracotta)}
+.loc .cta{display:inline-flex;align-items:center;gap:12px;margin-top:30px;font-size:12px;letter-spacing:.25em;text-transform:uppercase;padding:14px 22px;border-radius:999px;background:var(--ink);color:var(--cream);transition:background .3s,transform .3s}
+.loc .cta:hover{background:var(--terracotta);transform:translateY(-2px)}
+.loc .deco{position:absolute;right:-20px;top:-20px;font-family:'Fraunces',serif;font-style:italic;font-size:200px;line-height:1;color:rgba(178,58,27,.07);pointer-events:none;user-select:none}
+@media (max-width:860px){ .cards{grid-template-columns:1fr} .locations .lead .eye,.locations .lead h2{grid-column:1/-1} }
+
+/* ---------- FINAL CTA ---------- */
+.final{background:var(--ink);color:var(--cream);padding:160px 0 120px;position:relative;overflow:hidden}
+.final .bg{position:absolute;inset:0;background:radial-gradient(50% 50% at 50% 50%,rgba(178,58,27,.25),transparent 70%)}
+.final .head{position:relative;text-align:center;margin-bottom:80px}
+.final h2{font-family:'Fraunces',serif;font-weight:300;font-variation-settings:"opsz" 144;font-size:clamp(60px,12vw,200px);line-height:.85;letter-spacing:-.04em}
+.final h2 em{font-style:italic;color:var(--gold);display:block}
+.final .head p{margin:36px auto 0;max-width:520px;font-size:15px;line-height:1.7;opacity:.7}
+
+/* ---------- RESERVATION FORM ---------- */
+.resa{position:relative;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:0;background:var(--cream);color:var(--ink);border-radius:16px;overflow:hidden;box-shadow:0 60px 120px -40px rgba(0,0,0,.6)}
+.resa .left{padding:48px 44px;border-right:1px solid var(--line)}
+.resa .right{padding:48px 44px;background:var(--paper)}
+.resa .step{font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.55;margin-bottom:18px}
+.resa .step b{color:var(--terracotta);opacity:1;font-weight:500;margin-right:8px}
+.resa h3{font-family:'Fraunces',serif;font-weight:300;font-variation-settings:"opsz" 144;font-size:32px;line-height:1.05;letter-spacing:-.01em;margin-bottom:24px}
+.resa h3 em{font-style:italic;color:var(--terracotta)}
+
+/* Calendar */
+.cal{border:1px solid var(--line);border-radius:10px;padding:18px 18px 14px;background:var(--cream)}
+.cal-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.cal-nav button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .2s,color .2s}
+.cal-nav button:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.cal-nav button:disabled{opacity:.25;cursor:not-allowed}
+.cal-nav .label{font-family:'Fraunces',serif;font-style:italic;font-size:18px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-grid .dn{font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.5;text-align:center;padding:8px 0 4px}
+.cal-grid .d{aspect-ratio:1;display:grid;place-items:center;font-size:14px;border-radius:8px;cursor:pointer;transition:background .2s,color .2s;font-family:'Fraunces',serif}
+.cal-grid .d:hover:not(.off):not(.past){background:var(--cream-2)}
+.cal-grid .d.off{visibility:hidden}
+.cal-grid .d.past{opacity:.25;cursor:not-allowed;text-decoration:line-through}
+.cal-grid .d.today{outline:1px solid var(--terracotta);outline-offset:-2px}
+.cal-grid .d.sel{background:var(--terracotta);color:var(--cream)}
+
+/* Time slots */
+.slots-wrap{margin-top:28px}
+.slots-wrap .lbl{font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.55;margin-bottom:12px}
+.slots-tabs{display:flex;gap:6px;margin-bottom:14px}
+.slots-tabs button{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:11px;letter-spacing:.18em;text-transform:uppercase;transition:background .2s,color .2s}
+.slots-tabs button.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.slots button{padding:10px 0;border:1px solid var(--line);border-radius:8px;font-size:13px;font-family:'Fraunces',serif;background:var(--cream);transition:background .2s,color .2s,border-color .2s}
+.slots button:hover{border-color:var(--ink)}
+.slots button.sel{background:var(--terracotta);color:var(--cream);border-color:var(--terracotta)}
+
+/* Right column form */
+.field{margin-bottom:18px}
+.field label{display:block;font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.6;margin-bottom:8px}
+.field input,.field select,.field textarea{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--cream);font:inherit;font-size:14px;color:var(--ink);transition:border-color .2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--terracotta)}
+.field textarea{resize:vertical;min-height:80px}
+.guests{display:flex;flex-wrap:wrap;gap:6px}
+.guests button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);font-family:'Fraunces',serif;font-size:15px;background:var(--cream);transition:background .2s,color .2s,border-color .2s}
+.guests button:hover{border-color:var(--ink)}
+.guests button.sel{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.loc-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.loc-pick button{padding:14px;border:1px solid var(--line);border-radius:10px;text-align:left;background:var(--cream);transition:background .2s,border-color .2s}
+.loc-pick button:hover{border-color:var(--ink)}
+.loc-pick button.sel{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.loc-pick .n{font-family:'Fraunces',serif;font-style:italic;font-size:20px}
+.loc-pick .c{font-size:10px;letter-spacing:.25em;text-transform:uppercase;opacity:.6;margin-top:2px}
+.loc-pick button.sel .c{opacity:.8}
+
+.resa .submit{width:100%;margin-top:8px;padding:20px;border-radius:999px;background:var(--terracotta);color:var(--cream);font-size:12px;letter-spacing:.3em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;gap:14px;transition:background .3s,transform .3s}
+.resa .submit:hover{background:var(--gold);color:var(--ink);transform:translateY(-2px)}
+.resa .submit:disabled{opacity:.4;cursor:not-allowed;transform:none;background:var(--ink)}
+.resa .note{margin-top:14px;font-size:11px;letter-spacing:.1em;opacity:.55;text-align:center;line-height:1.6}
+
+.summary{margin-top:24px;padding:18px;border-radius:10px;background:var(--cream);border:1px dashed var(--line);font-size:13px;line-height:1.7;font-family:'Fraunces',serif;font-style:italic;min-height:60px}
+.summary .empty{opacity:.4;font-style:normal;font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.1em}
+.summary b{color:var(--terracotta);font-style:normal;font-weight:500}
+
+@media (max-width:860px){
+  .resa{grid-template-columns:1fr}
+  .resa .left{border-right:0;border-bottom:1px solid var(--line)}
+  .resa .left,.resa .right{padding:32px 24px}
+  .slots{grid-template-columns:repeat(3,1fr)}
+}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--ink);color:var(--cream);padding:60px clamp(20px,4vw,48px) 40px;border-top:1px solid rgba(255,255,255,.08)}
+footer .row{max-width:var(--maxw);margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:24px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+footer .row a:hover{opacity:1;color:var(--gold)}
+
+/* ---------- UTIL ---------- */
+.fade{opacity:0;transform:translateY(40px)}
+.fade.on{opacity:1;transform:none;transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.split-line{display:block;overflow:hidden}
+.split-line span{display:inline-block;transform:translateY(110%);will-change:transform}
+
+html.lenis{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+</style>
+</head>
+<body>
+
+<!-- ============== LOADER ============== -->
+<div class="loader" id="loader">
+  <div class="l-inner">
+    <span class="l-word" id="lword">nonna</span>
+    <div class="l-sub">Trattoria · Famiglia · Nancy</div>
+  </div>
+  <div class="loader-bar" id="lbar"></div>
+</div>
+
+<!-- ============== NAV ============== -->
+<nav class="nav">
+  <div class="brand">Nonna<span style="opacity:.5">/</span>famiglia</div>
+  <div class="links">
+    <a href="#histoire">Histoire</a>
+    <a href="#cucina">Cucina</a>
+    <a href="https://static1.squarespace.com/static/5faa6404e3747f115c9f96d1/t/6a0346e1692a3f70af704bda/1778599649169/MENU+NONNA+2026+V2.pdf" target="_blank" rel="noopener">Menu</a>
+    <a href="#famiglia">Famiglia</a>
+    <a href="#trovaci">Trovaci</a>
+  </div>
+  <a href="#reservation" class="cta">Réserver</a>
+</nav>
+
+<!-- ============== HERO ============== -->
+<header class="hero">
+  <video autoplay muted loop playsinline preload="auto">
+    <source src="NONNA Nancy NONNO Épinal.mp4" type="video/mp4">
+  </video>
+  <div class="h-corner">Est. famiglia · Nancy &amp; Épinal</div>
+  <div class="h-grid wrap">
+    <div class="h-tag">— Trattoria · Pasta · Pizza al forno</div>
+    <h1>
+      <span class="serif-it">la</span> dolce<br>
+      <span class="it">vita</span>
+      <span class="small">commence avec une réservation.</span>
+    </h1>
+    <div class="h-bottom">
+      <div class="h-meta">Une cuisine qui change avec les saisons, les mains du chef et l'humeur des tomates. Pasta fraîche tous les matins, pizza au feu, vins d'Italie.</div>
+      <div class="h-scroll"><span class="dot"></span> Scroll · scopri</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============== MARQUEE ============== -->
+<div class="marquee">
+  <div class="track" id="mq1">
+    <span>Pasta fresca <i class="star serif">✦</i> Pizza al forno <i class="star serif">✦</i> Vino della casa <i class="star serif">✦</i> Mamma mia <i class="star serif">✦</i> Buon appetito <i class="star serif">✦</i></span>
+    <span>Pasta fresca <i class="star serif">✦</i> Pizza al forno <i class="star serif">✦</i> Vino della casa <i class="star serif">✦</i> Mamma mia <i class="star serif">✦</i> Buon appetito <i class="star serif">✦</i></span>
+  </div>
+</div>
+
+<!-- ============== STORY ============== -->
+<section class="story" id="histoire">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="eyebrow">— 01 / La nostra storia</div>
+      </div>
+      <div class="num">01</div>
+    </div>
+
+    <p class="reveal" id="reveal">
+      Chez <em>Nonna</em>, on cuisine comme à la maison&nbsp;— les mains dans la pasta, le four qui ronfle, le vin qui circule. Une trattoria de famille au cœur de Nancy, où chaque assiette raconte un dimanche en Italie.
+    </p>
+
+    <div class="foot">
+      <div class="sig serif-it">"Buon appetito, amici."</div>
+      <div class="txt">Le menu change quand le chef change d'avis, quand la saison tourne, quand les tomates sont prêtes. Rien de figé. Tout est vivant, comme à la table de la nonna.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== DISHES PINNED ============== -->
+<section class="dishes" id="cucina">
+  <div class="pin">
+    <div class="head wrap">
+      <div class="count" id="dCount">01 / 06</div>
+      <a class="menu-link" href="https://static1.squarespace.com/static/5faa6404e3747f115c9f96d1/t/6a0346e1692a3f70af704bda/1778599649169/MENU+NONNA+2026+V2.pdf" target="_blank" rel="noopener">Voir le menu →</a>
+    </div>
+    <div class="rail" id="rail">
+      <article class="card"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1200&q=80')"></div><div class="meta"><div class="n">— Antipasti</div><div class="t serif-it">Burrata Pugliese</div><div class="d">Crème de burrata des Pouilles, huile d'olive nouvelle, tomates confites au thym.</div></div></article>
+      <article class="card"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=1200&q=80')"></div><div class="meta"><div class="n">— Pasta</div><div class="t serif-it">Tagliatelle al Tartufo</div><div class="d">Pasta fraîche du matin, beurre noisette, parmesan 24 mois, truffe noire râpée minute.</div></div></article>
+      <article class="card"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=1200&q=80')"></div><div class="meta"><div class="n">— Pizza</div><div class="t serif-it">Margherita d'Estate</div><div class="d">Mozzarella di bufala, San Marzano, basilic, huile d'olive Sicile. Cuisson au feu de bois.</div></div></article>
+      <article class="card"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=1200&q=80')"></div><div class="meta"><div class="n">— Primi</div><div class="t serif-it">Risotto allo Zafferano</div><div class="d">Riz Carnaroli, safran d'Abruzzes, bouillon de poule maison, parmesan, beurre.</div></div></article>
+      <article class="card"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1593504049359-74330189a345?w=1200&q=80')"></div><div class="meta"><div class="n">— Dolci</div><div class="t serif-it">Tiramisù della Nonna</div><div class="d">Mascarpone fouetté, café espresso, biscuits savoiardi, cacao amer. Recette de la maison.</div></div></article>
+      <article class="card"><div class="ph" style="background-image:url('https://images.unsplash.com/photo-1514944511377-04ca538d49eb?w=1200&q=80')"></div><div class="meta"><div class="n">— Vini</div><div class="t serif-it">Carta dei Vini</div><div class="d">Sélection de petits producteurs italiens. Chianti, Barolo, Etna, Prosecco. Au verre ou à la bouteille.</div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============== TEAM ============== -->
+<section class="team" id="famiglia">
+  <div class="wrap">
+    <div class="grid">
+      <div class="img">
+        <div class="badge">la vraie<br><em class="serif-it">famiglia</em></div>
+        <div class="frame">
+          <img id="teamImg" src="photo1.png" alt="L'équipe Nonna" />
+        </div>
+      </div>
+      <div class="txt">
+        <div class="eye eyebrow">— 03 / La famiglia</div>
+        <h2>une équipe.<br>une <em>famille.</em></h2>
+        <p>Des cuisiniers, des serveurs, des sommeliers — mais surtout des amici. On vous accueille comme on accueille les nôtres : avec un verre dans la main et un grand sourire.</p>
+      </div>
+    </div>
+
+    <div class="ticker" id="ticker">
+      <span>ti amiamo · ti amiamo · ti amiamo · ti amiamo ·&nbsp;</span>
+      <span>ti amiamo · ti amiamo · ti amiamo · ti amiamo ·&nbsp;</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============== LOCATIONS ============== -->
+<section class="locations" id="trovaci">
+  <div class="wrap">
+    <div class="lead">
+      <div class="eye eyebrow">— 04 / Trovaci</div>
+      <h2>Deux maisons.<br>Une seule <em>famiglia.</em></h2>
+    </div>
+    <div class="cards">
+      <article class="loc fade">
+        <div class="deco serif-it">N</div>
+        <div class="top">
+          <div>
+            <div class="name"><em class="serif-it">Nonna</em></div>
+            <div class="city">— Nancy</div>
+          </div>
+        </div>
+        <div class="row"><span class="k">Adresse</span><span class="v">30 Bd d'Austrasie<br>54000 Nancy</span></div>
+        <div class="row"><span class="k">Téléphone</span><span class="v"><a href="tel:+33975444810">09 75 44 48 10</a></span></div>
+        <div class="row"><span class="k">Mail</span><span class="v"><a href="mailto:nancy@nonnofamiglia.fr">nancy@nonnofamiglia.fr</a></span></div>
+        <div class="row"><span class="k">Service</span><span class="v">Midi &amp; soir, tous les jours</span></div>
+        <a class="cta" href="tel:+33975444810">Réserver une table <span>→</span></a>
+      </article>
+
+      <article class="loc fade">
+        <div class="deco serif-it">O</div>
+        <div class="top">
+          <div>
+            <div class="name"><em class="serif-it">Nonno</em></div>
+            <div class="city">— Épinal</div>
+          </div>
+        </div>
+        <div class="row"><span class="k">Adresse</span><span class="v">2 rue Émile Zola<br>88000 Épinal</span></div>
+        <div class="row"><span class="k">Téléphone</span><span class="v"><a href="tel:+33329372437">03 29 37 24 37</a></span></div>
+        <div class="row"><span class="k">Mail</span><span class="v"><a href="mailto:contact@nonnofamiglia.fr">contact@nonnofamiglia.fr</a></span></div>
+        <div class="row"><span class="k">Service</span><span class="v">Midi &amp; soir, tous les jours</span></div>
+        <a class="cta" href="tel:+33329372437">Réserver une table <span>→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============== RESERVATION ============== -->
+<section class="final" id="reservation">
+  <div class="bg"></div>
+  <div class="wrap">
+    <div class="head">
+      <h2>a <em class="serif-it">tavola.</em></h2>
+      <p>La table est dressée, le four est chaud, le vin est ouvert. Choisissez votre moment.</p>
+    </div>
+
+    <form class="resa" id="resaForm" novalidate>
+      <div class="left">
+        <div class="step"><b>01</b> Quand venez-vous&nbsp;?</div>
+        <h3>Choisissez une <em>date</em>.</h3>
+
+        <div class="cal" id="cal">
+          <div class="cal-nav">
+            <button type="button" id="calPrev" aria-label="Mois précédent">‹</button>
+            <div class="label" id="calLabel"></div>
+            <button type="button" id="calNext" aria-label="Mois suivant">›</button>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+
+        <div class="slots-wrap">
+          <div class="lbl">Service</div>
+          <div class="slots-tabs">
+            <button type="button" class="on" data-svc="midi">Déjeuner</button>
+            <button type="button" data-svc="soir">Dîner</button>
+          </div>
+          <div class="slots" id="slots"></div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="step"><b>02</b> Vos informations</div>
+        <h3>La <em>famiglia</em> vous attend.</h3>
+
+        <div class="field">
+          <label>Restaurant</label>
+          <div class="loc-pick" id="locPick">
+            <button type="button" class="sel" data-loc="Nancy" data-mail="nancy@nonnofamiglia.fr">
+              <div class="n">Nonna</div><div class="c">Nancy</div>
+            </button>
+            <button type="button" data-loc="Épinal" data-mail="contact@nonnofamiglia.fr">
+              <div class="n">Nonno</div><div class="c">Épinal</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Couverts</label>
+          <div class="guests" id="guests">
+            <button type="button" data-g="1">1</button>
+            <button type="button" data-g="2" class="sel">2</button>
+            <button type="button" data-g="3">3</button>
+            <button type="button" data-g="4">4</button>
+            <button type="button" data-g="5">5</button>
+            <button type="button" data-g="6">6</button>
+            <button type="button" data-g="7">7</button>
+            <button type="button" data-g="8">8+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Nom</label>
+          <input type="text" id="fName" placeholder="Votre nom" required />
+        </div>
+
+        <div class="field">
+          <label>Téléphone</label>
+          <input type="tel" id="fPhone" placeholder="06 XX XX XX XX" required />
+        </div>
+
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="fEmail" placeholder="vous@email.com" />
+        </div>
+
+        <div class="field">
+          <label>Une occasion&nbsp;? (optionnel)</label>
+          <textarea id="fNote" placeholder="Anniversaire, allergies, demandes spéciales…"></textarea>
+        </div>
+
+        <div class="summary" id="summary"><span class="empty">— Choisissez une date et une heure pour commencer.</span></div>
+
+        <button type="submit" class="submit" id="submitBtn" disabled>Envoyer la demande <span>→</span></button>
+        <div class="note">Demande envoyée par mail au restaurant. Confirmation sous 24h. Pour aujourd'hui, appelez directement.</div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============== FOOTER ============== -->
+<footer>
+  <div class="row">
+    <div>© Nonno Famiglia · Nancy &amp; Épinal</div>
+    <div><a href="https://nonnofamiglia.fr" target="_blank" rel="noopener">nonnofamiglia.fr</a></div>
+    <div>Buon appetito ✦</div>
+  </div>
+</footer>
+
+<script>
+/* ---------- LOADER ---------- */
+window.addEventListener('load',()=>{
+  const loader = document.getElementById('loader');
+  const lword  = document.getElementById('lword');
+  const lbar   = document.getElementById('lbar');
+  const tl = gsap.timeline();
+  tl.to(lbar,{width:'100%',duration:1.1,ease:'power2.inOut'})
+    .to(lword,{y:-20,opacity:0,duration:.6,ease:'power3.in'},'-=.1')
+    .to(loader,{yPercent:-100,duration:1.1,ease:'expo.inOut',onComplete:()=>loader.remove()});
+
+  initSmoothAnchors();
+  initHero();
+  initMarquees();
+  initRevealStory();
+  initDishes();
+  initTeam();
+  initFades();
+  initResa();
+});
+
+/* ---------- RESERVATION ---------- */
+function initResa(){
+  const MONTHS=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  const DAYS=['Lu','Ma','Me','Je','Ve','Sa','Di'];
+  const SLOTS={midi:['12:00','12:15','12:30','12:45','13:00','13:15','13:30','13:45','14:00'],
+               soir:['19:00','19:15','19:30','19:45','20:00','20:15','20:30','20:45','21:00','21:15','21:30']};
+
+  const today=new Date(); today.setHours(0,0,0,0);
+  const state={view:new Date(today.getFullYear(),today.getMonth(),1),date:null,time:null,service:'midi',guests:2,loc:'Nancy',mail:'nancy@nonnofamiglia.fr'};
+
+  const $=(id)=>document.getElementById(id);
+  const calLabel=$('calLabel'),calGrid=$('calGrid'),slotsEl=$('slots'),summary=$('summary'),submit=$('submitBtn');
+
+  function renderCal(){
+    const y=state.view.getFullYear(),m=state.view.getMonth();
+    calLabel.textContent=MONTHS[m]+' '+y;
+    const first=new Date(y,m,1), startDow=(first.getDay()+6)%7; // Mon=0
+    const daysInMonth=new Date(y,m+1,0).getDate();
+    let html='';
+    DAYS.forEach(d=>html+=`<div class="dn">${d}</div>`);
+    for(let i=0;i<startDow;i++)html+='<div class="d off"></div>';
+    for(let d=1;d<=daysInMonth;d++){
+      const dt=new Date(y,m,d);
+      const cls=['d'];
+      if(dt<today)cls.push('past');
+      if(dt.getTime()===today.getTime())cls.push('today');
+      if(state.date && dt.getTime()===state.date.getTime())cls.push('sel');
+      html+=`<div class="${cls.join(' ')}" data-d="${d}">${d}</div>`;
+    }
+    calGrid.innerHTML=html;
+    $('calPrev').disabled=(y===today.getFullYear()&&m<=today.getMonth());
+    calGrid.querySelectorAll('.d:not(.off):not(.past)').forEach(el=>{
+      el.addEventListener('click',()=>{
+        state.date=new Date(y,m,parseInt(el.dataset.d));
+        renderCal(); updateSummary();
+      });
+    });
+  }
+
+  function renderSlots(){
+    slotsEl.innerHTML=SLOTS[state.service].map(t=>`<button type="button" data-t="${t}"${state.time===t?' class="sel"':''}>${t}</button>`).join('');
+    slotsEl.querySelectorAll('button').forEach(b=>{
+      b.addEventListener('click',()=>{state.time=b.dataset.t;renderSlots();updateSummary();});
+    });
+  }
+
+  document.querySelectorAll('.slots-tabs button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.slots-tabs button').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on'); state.service=b.dataset.svc; state.time=null; renderSlots(); updateSummary();
+    });
+  });
+
+  document.querySelectorAll('#guests button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('#guests button').forEach(x=>x.classList.remove('sel'));
+      b.classList.add('sel'); state.guests=parseInt(b.dataset.g); updateSummary();
+    });
+  });
+
+  document.querySelectorAll('#locPick button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('#locPick button').forEach(x=>x.classList.remove('sel'));
+      b.classList.add('sel'); state.loc=b.dataset.loc; state.mail=b.dataset.mail; updateSummary();
+    });
+  });
+
+  $('calPrev').addEventListener('click',()=>{state.view=new Date(state.view.getFullYear(),state.view.getMonth()-1,1);renderCal();});
+  $('calNext').addEventListener('click',()=>{state.view=new Date(state.view.getFullYear(),state.view.getMonth()+1,1);renderCal();});
+
+  function fmt(d){return d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});}
+
+  function updateSummary(){
+    if(state.date && state.time){
+      summary.innerHTML=`<b>${state.guests}</b> couvert${state.guests>1?'s':''} · <b>${fmt(state.date)}</b> à <b>${state.time}</b> · chez <b>${state.loc==='Nancy'?'Nonna':'Nonno'}</b> (${state.loc})`;
+      submit.disabled=false;
+    } else {
+      summary.innerHTML='<span class="empty">— Choisissez une date et une heure pour commencer.</span>';
+      submit.disabled=true;
+    }
+  }
+
+  $('resaForm').addEventListener('submit',(e)=>{
+    e.preventDefault();
+    const name=$('fName').value.trim(),phone=$('fPhone').value.trim(),email=$('fEmail').value.trim(),note=$('fNote').value.trim();
+    if(!state.date||!state.time||!name||!phone){alert('Merci de remplir la date, l\'heure, votre nom et votre téléphone.');return;}
+    const subject=`Réservation ${state.loc} — ${fmt(state.date)} ${state.time} — ${state.guests} pers.`;
+    const body=[
+      `Bonjour,`,``,
+      `Je souhaite réserver une table :`,
+      `• Restaurant : ${state.loc==='Nancy'?'Nonna (Nancy)':'Nonno (Épinal)'}`,
+      `• Date : ${fmt(state.date)}`,
+      `• Heure : ${state.time}`,
+      `• Couverts : ${state.guests}`,``,
+      `Mes informations :`,
+      `• Nom : ${name}`,
+      `• Téléphone : ${phone}`,
+      email?`• Email : ${email}`:'',
+      note?`\nRemarque : ${note}`:'',
+      ``,`Merci, à très vite.`
+    ].filter(Boolean).join('\n');
+    window.location.href=`mailto:${state.mail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+
+  renderCal(); renderSlots(); updateSummary();
+}
+
+/* ---------- SMOOTH ANCHOR SCROLL (native) ---------- */
+function initSmoothAnchors(){
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{
+      const id=a.getAttribute('href');
+      if(id.length>1){
+        const el=document.querySelector(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}); }
+      }
+    });
+  });
+}
+
+/* ---------- HERO INTRO ---------- */
+function initHero(){
+  gsap.from('.hero h1',{y:80,opacity:0,duration:1.4,ease:'expo.out',delay:.2});
+  gsap.from('.hero .h-tag,.hero .h-bottom > *',{y:30,opacity:0,duration:1.1,ease:'expo.out',stagger:.12,delay:.5});
+  gsap.from('.nav',{y:-20,opacity:0,duration:.9,ease:'power3.out',delay:1});
+
+  // Parallax video out
+  gsap.to('.hero video',{yPercent:30,scale:1.15,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.hero h1',{yPercent:-40,opacity:.4,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+}
+
+/* ---------- MARQUEES ---------- */
+function initMarquees(){
+  const mq = document.getElementById('mq1');
+  gsap.to(mq,{xPercent:-50,duration:30,ease:'none',repeat:-1});
+
+  const tk = document.getElementById('ticker');
+  gsap.to(tk,{xPercent:-50,duration:40,ease:'none',repeat:-1});
+}
+
+/* ---------- STORY REVEAL ---------- */
+function initRevealStory(){
+  const el = document.getElementById('reveal');
+  const html = el.innerHTML;
+  // split words but preserve <em>...</em> with words inside
+  const parts = html.split(/(<[^>]+>)/);
+  let out = '';
+  parts.forEach(p=>{
+    if(/^<[^>]+>$/.test(p)) out+=p;
+    else out += p.replace(/(\S+)/g,'<span class="word">$1</span>');
+  });
+  el.innerHTML = out;
+
+  const words = el.querySelectorAll('.word');
+  ScrollTrigger.create({
+    trigger:el,
+    start:'top 80%',
+    end:'bottom 40%',
+    scrub:true,
+    onUpdate:self=>{
+      const total = words.length;
+      const idx = Math.floor(self.progress * total);
+      words.forEach((w,i)=>w.classList.toggle('on', i<idx));
+    }
+  });
+}
+
+/* ---------- DISHES PINNED HORIZONTAL ---------- */
+function initDishes(){
+  const pinEl = document.querySelector('.dishes .pin');
+  const rail  = document.getElementById('rail');
+  const cards = rail.querySelectorAll('.card');
+  const count = document.getElementById('dCount');
+
+  const getDistance = ()=> rail.scrollWidth - window.innerWidth + 96;
+
+  gsap.to(rail,{
+    x: ()=> -getDistance(),
+    ease:'none',
+    scrollTrigger:{
+      trigger: pinEl,
+      start:'top top',
+      end: ()=> '+=' + getDistance(),
+      scrub: 1,
+      pin: pinEl,
+      pinSpacing: true,
+      anticipatePin: 1,
+      invalidateOnRefresh: true,
+      onUpdate: self=>{
+        const i = Math.min(cards.length, Math.floor(self.progress*cards.length)+1);
+        count.textContent = String(i).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0');
+      }
+    }
+  });
+
+  // Force refresh after fonts/images settle
+  setTimeout(()=>ScrollTrigger.refresh(), 400);
+  window.addEventListener('load',()=>ScrollTrigger.refresh());
+}
+
+/* ---------- TEAM PARALLAX ---------- */
+function initTeam(){
+  gsap.to('#teamImg',{yPercent:-12,ease:'none',scrollTrigger:{trigger:'.team',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.from('.team .badge',{scale:0,rotate:0,duration:1.2,ease:'back.out(2)',scrollTrigger:{trigger:'.team',start:'top 70%'}});
+  gsap.from('.team .txt > *',{y:40,opacity:0,duration:1.1,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:'.team .txt',start:'top 80%'}});
+}
+
+/* ---------- GENERIC FADE-IN ---------- */
+function initFades(){
+  document.querySelectorAll('.fade').forEach(el=>{
+    ScrollTrigger.create({trigger:el,start:'top 85%',onEnter:()=>el.classList.add('on')});
+  });
+  gsap.from('.locations .lead > *',{y:40,opacity:0,duration:1.1,ease:'expo.out',stagger:.12,scrollTrigger:{trigger:'.locations',start:'top 75%'}});
+  gsap.from('.final h2',{y:60,opacity:0,duration:1.4,ease:'expo.out',scrollTrigger:{trigger:'.final',start:'top 70%'}});
+  gsap.from('.final p, .final .btn',{y:30,opacity:0,duration:1,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:'.final',start:'top 60%'}});
+  gsap.from('.story .top > *, .story .foot > *',{y:30,opacity:0,duration:1,ease:'expo.out',stagger:.1,scrollTrigger:{trigger:'.story',start:'top 70%'}});
+}
+</script>
+</body>
+</html>
